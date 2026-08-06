@@ -8,294 +8,203 @@
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
-
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
+
 body{
-    min-height:100vh;
-    overflow-y:auto;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:30px 15px;
-    background:
-    radial-gradient(circle at top,#4b1535,#120812 65%,#050505);
-    font-family:Poppins,sans-serif;
+  min-height:100vh;
+  overflow-y:auto;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:30px 15px;
+  background: radial-gradient(circle at top, #4b1535, #120812 65%, #050505);
+  font-family: Poppins, sans-serif;
+  position:relative;
 }
+
 .stars{
-    position:absolute;
-    width:100%;
-    height:100%;
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:0;
+  pointer-events:none;
 }
 
 .star{
-    position:absolute;
-    width:3px;
-    height:3px;
-    background:white;
-    border-radius:50%;
-    animation:twinkle 3s infinite alternate;
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:white;
+  border-radius:50%;
+  animation:twinkle 3s infinite alternate;
 }
 
 @keyframes twinkle{
-0%{
-opacity:.2;
-transform:scale(.5);
-}
-100%{
-opacity:1;
-transform:scale(2);
-}
+  0%{ opacity:.2; transform:scale(.5); }
+  100%{ opacity:1; transform:scale(2); }
 }
 
-.card{
-
-width:720px;
-max-width:95%;
-max-height:90vh;
-
-padding:50px;
-
-overflow-y:auto;
-
-background:rgba(255,255,255,.08);
-
-backdrop-filter:blur(20px);
-
-border:1px solid rgba(255,255,255,.15);
-
-border-radius:25px;
-
-text-align:center;
-
-color:white;
-
-box-shadow:0 20px 60px rgba(0,0,0,.5);
-
-animation:fade 2s;
-
-z-index:2;
-
+/* floating tulips + hearts container */
+#tulips{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:1;
+  overflow:hidden;
+  pointer-events:none;
 }
 
-@keyframes fade{
-
-from{
-opacity:0;
-transform:translateY(50px);
+.tulip{
+  position:absolute;
+  font-size:28px;
+  opacity:.85;
+  animation: flowerFloat 18s linear infinite;
+  pointer-events:none;
 }
 
-to{
-opacity:1;
-transform:translateY(0);
-}
-
-}
-
-h1{
-
-font-family:"Great Vibes",cursive;
-
-font-size:70px;
-
-color:#ffd8e8;
-
-margin-bottom:10px;
-
-}
-
-h2{
-
-font-weight:300;
-
-letter-spacing:3px;
-
-margin-bottom:30px;
-
-color:#ffe8ef;
-
-}
-
-#line{
-
-font-size:20px;
-
-line-height:1.9;
-
-min-height:260px;
-
-white-space:pre-line;
-
-}
-
-button{
-
-margin-top:30px;
-
-padding:14px 40px;
-
-background:#e91e63;
-
-color:white;
-
-border:none;
-
-border-radius:40px;
-
-font-size:17px;
-
-cursor:pointer;
-
-transition:.4s;
-
-}
-
-button:hover{
-
-transform:scale(1.08);
-
-box-shadow:0 0 30px #ff5d95;
-
-}
-
-#final{
-
-margin-top:35px;
-
-font-size:26px;
-
-font-family:"Great Vibes";
-
-color:#ffd5e5;
-
-display:none;
-
-line-height:1.8;
-
-animation:appear 2s;
-
-}
-
-@keyframes appear{
-
-from{
-opacity:0;
-transform:translateY(20px);
-}
-
-to{
-opacity:1;
-transform:translateY(0);
-}
-
+@keyframes flowerFloat{
+  0%{ transform:translateY(110vh) rotate(0deg); opacity:0; }
+  15%{ opacity:1; }
+  85%{ opacity:1; }
+  100%{ transform:translateY(-120vh) rotate(360deg); opacity:0; }
 }
 
 .heart{
-
-position:absolute;
-
-font-size:20px;
-
-color:#ff8ab4;
-
-animation:float 12s linear infinite;
-
-opacity:.6;
-
+  position:absolute;
+  bottom:-10vh;
+  color:#ff6b9a;
+  opacity:0;
+  animation: float 10s ease-in infinite;
+  pointer-events:none;
 }
 
 @keyframes float{
-
-0%{
-transform:translateY(100vh) scale(.5);
+  0%{ transform:translateY(0) scale(.5); opacity:0; }
+  10%{ opacity:1; }
+  90%{ opacity:1; }
+  100%{ transform:translateY(-120vh) scale(1.5); opacity:0; }
 }
 
-100%{
-transform:translateY(-120vh) scale(1.5);
+.bouquet{
+  position:fixed;
+  bottom:15px;
+  font-size:55px;
+  z-index:1;
+  opacity:.9;
+  animation: sway 4s ease-in-out infinite;
+  pointer-events:none;
 }
 
+.bouquet.left{ left:20px; }
+.bouquet.right{ right:20px; transform:scaleX(-1); }
+
+@keyframes sway{
+  0%,100%{ transform:rotate(-3deg); }
+  50%{ transform:rotate(3deg); }
 }
-
-.signature{
-
-margin-top:20px;
-
-font-size:18px;
-
-font-family:Poppins;
-
-color:#ffffffcc;
-
-}
- .card::-webkit-scrollbar{
-    width:8px;
-}
-
-.card::-webkit-scrollbar-track{
-    background:transparent;
-}
-
-.card::-webkit-scrollbar-thumb{
-    background:#ff6b9a;
-    border-radius:20px;
-}
-@media(max-width:768px){
+.bouquet.right{ transform:scaleX(-1) rotate(-3deg); }
 
 .card{
+  width:720px;
+  max-width:95%;
+  max-height:90vh;
+  padding:50px;
+  overflow-y:auto;
+  background: rgba(255,255,255,.08);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 25px;
+  text-align:center;
+  color:white;
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+  animation: fade 2s;
+  position:relative;
+  z-index:2;
+}
 
-padding:25px;
-
-max-height:92vh;
-
+@keyframes fade{
+  from{ opacity:0; transform:translateY(50px); }
+  to{ opacity:1; transform:translateY(0); }
 }
 
 h1{
-
-font-size:48px;
-
+  font-family:"Great Vibes", cursive;
+  font-size:70px;
+  color:#ffd8e8;
+  margin-bottom:10px;
 }
 
 h2{
-
-font-size:22px;
-
+  font-weight:300;
+  letter-spacing:3px;
+  margin-bottom:30px;
+  color:#ffe8ef;
 }
 
 #line{
-
-font-size:17px;
-
-line-height:1.8;
-
-min-height:auto;
-
-}
-
-#final{
-
-font-size:22px;
-
+  font-size:20px;
+  line-height:1.9;
+  min-height:260px;
+  white-space:pre-line;
 }
 
 button{
+  margin-top:30px;
+  padding:14px 40px;
+  background:#e91e63;
+  color:white;
+  border:none;
+  border-radius:40px;
+  font-size:17px;
+  cursor:pointer;
+  transition:.4s;
+}
 
-width:100%;
+button:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 30px #ff5d95;
+}
 
-font-size:16px;
+#final{
+  margin-top:35px;
+  font-size:26px;
+  font-family:"Great Vibes";
+  color:#ffd5e5;
+  display:none;
+  line-height:1.8;
+  animation: appear 2s;
+}
 
-padding:14px;
-
+@keyframes appear{
+  from{ opacity:0; transform:translateY(20px); }
+  to{ opacity:1; transform:translateY(0); }
 }
 
 .signature{
-
-font-size:16px;
-
+  margin-top:20px;
+  font-size:18px;
+  font-family:Poppins;
+  color:#ffffffcc;
 }
 
+.card::-webkit-scrollbar{ width:8px; }
+.card::-webkit-scrollbar-track{ background:transparent; }
+.card::-webkit-scrollbar-thumb{ background:#ff6b9a; border-radius:20px; }
+
+@media(max-width:768px){
+  .card{ padding:25px; max-height:92vh; }
+  h1{ font-size:48px; }
+  h2{ font-size:22px; }
+  #line{ font-size:17px; line-height:1.8; min-height:auto; }
+  #final{ font-size:22px; }
+  button{ width:100%; font-size:16px; padding:14px; }
+  .signature{ font-size:16px; }
 }
 </style>
 </head>
@@ -303,102 +212,78 @@ font-size:16px;
 <body>
 
 <div class="stars" id="stars"></div>
+<div id="tulips"></div>
 
-<div id="hearts"></div>
+<div class="bouquet left">🌷🌷🌷</div>
+<div class="bouquet right">🌷🌷🌷</div>
 
 <div class="card">
+  <h1>Happy Birthday</h1>
+  <h2>To Isabel ❤️</h2>
 
-<h1>Happy Birthday</h1>
+  <p id="line"></p>
 
-<h2>To Isabel ❤️</h2>
+  <button onclick="showMessage()">Open My Heart</button>
 
-<p id="line"></p>
+  <div id="final">
+    This isn't a confession asking for an answer.<br><br>
+    It's simply a sincere birthday wish from someone who genuinely admires you.<br><br>
+    Thank you for being someone who inspires me to become a better person every single day.<br><br>
+    Whether life brings us closer or our paths remain the same,
+    I will always respect you and wish you nothing but happiness.<br><br>
+    If one day I am given the chance to know your heart,
+    I hope it will be because I earned your trust through patience,
+    kindness, and genuine intentions.<br><br>
+    Until then...<br>
+    I'll keep becoming the best version of myself.<br><br>
+    Happy Birthday, Isabel.<br>
+    May your heart always find peace,
+    your dreams come true,
+    and your beautiful smile never fade.<br><br>
+    ❤️
 
-<button onclick="showMessage()">
-Open My Heart
-</button>
-
-<div id="final">
-
-This isn't a confession asking for an answer.
-
-It's simply a sincere birthday wish from someone who genuinely admires you.
-
-Thank you for being someone who inspires me to become a better person every single day.
-
-Whether life brings us closer or our paths remain the same,
-I will always respect you and wish you nothing but happiness.
-
-If one day I am given the chance to know your heart,
-I hope it will be because I earned your trust through patience,
-kindness,
-and genuine intentions.
-
-Until then...
-
-I'll keep becoming the best version of myself.
-
-Happy Birthday, Isabel.
-
-May your heart always find peace,
-your dreams come true,
-and your beautiful smile never fade.
-
-❤️
-
-<div class="signature">
-With sincere admiration,<br>
-<b>Arjay</b>
-</div>
-
-</div>
-
+    <div class="signature">
+      With sincere admiration,<br>
+      <b>Arjay</b>
+    </div>
+  </div>
 </div>
 
 <script>
-
 // Stars
-
 for(let i=0;i<180;i++){
-
-const s=document.createElement("div");
-
-s.className="star";
-
-s.style.left=Math.random()*100+"%";
-
-s.style.top=Math.random()*100+"%";
-
-s.style.animationDelay=Math.random()*4+"s";
-
-document.getElementById("stars").appendChild(s);
-
+  const s=document.createElement("div");
+  s.className="star";
+  s.style.left=Math.random()*100+"%";
+  s.style.top=Math.random()*100+"%";
+  s.style.animationDelay=Math.random()*4+"s";
+  document.getElementById("stars").appendChild(s);
 }
 
-// Hearts
+// Floating tulips
+for(let i=0;i<20;i++){
+  const flower=document.createElement("div");
+  flower.className="tulip";
+  flower.innerHTML="🌷";
+  flower.style.left=Math.random()*100+"%";
+  flower.style.animationDelay=Math.random()*18+"s";
+  flower.style.fontSize=(24+Math.random()*18)+"px";
+  document.getElementById("tulips").appendChild(flower);
+}
 
+// Floating hearts
 for(let i=0;i<30;i++){
-
-const h=document.createElement("div");
-
-h.className="heart";
-
-h.innerHTML="❤";
-
-h.style.left=Math.random()*100+"%";
-
-h.style.animationDelay=Math.random()*10+"s";
-
-h.style.fontSize=(15+Math.random()*20)+"px";
-
-document.getElementById("hearts").appendChild(h);
-
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerHTML="❤";
+  h.style.left=Math.random()*100+"%";
+  h.style.animationDelay=Math.random()*10+"s";
+  h.style.fontSize=(15+Math.random()*20)+"px";
+  document.getElementById("tulips").appendChild(h);
 }
 
-// Typing Message
-
+// Typing message
 const message =
-
 `Happy Birthday, Isabel.
 
 Today is all about celebrating the wonderful person you are.
@@ -433,29 +318,18 @@ Happy Birthday once again, Isabel.
 May God bless you always.`;
 
 let i = 0;
-
 function type(){
-
-if(i < message.length){
-
-document.getElementById("line").innerHTML += message.charAt(i);
-
-i++;
-
-setTimeout(type,35);
-
+  if(i < message.length){
+    document.getElementById("line").innerHTML += message.charAt(i);
+    i++;
+    setTimeout(type, 35);
+  }
 }
-
-}
-
 type();
 
 function showMessage(){
-
-document.getElementById("final").style.display="block";
-
+  document.getElementById("final").style.display = "block";
 }
-
 </script>
 
 </body>
