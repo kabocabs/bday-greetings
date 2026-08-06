@@ -14,18 +14,17 @@
     padding:0;
     box-sizing:border-box;
 }
-
 body{
-    height:100vh;
-    overflow:hidden;
+    min-height:100vh;
+    overflow-y:auto;
     display:flex;
     justify-content:center;
     align-items:center;
+    padding:30px 15px;
     background:
     radial-gradient(circle at top,#4b1535,#120812 65%,#050505);
     font-family:Poppins,sans-serif;
 }
-
 .stars{
     position:absolute;
     width:100%;
@@ -55,8 +54,12 @@ transform:scale(2);
 .card{
 
 width:720px;
-max-width:90%;
-padding:60px;
+max-width:95%;
+max-height:90vh;
+
+padding:50px;
+
+overflow-y:auto;
 
 background:rgba(255,255,255,.08);
 
@@ -227,7 +230,73 @@ font-family:Poppins;
 color:#ffffffcc;
 
 }
+ .card::-webkit-scrollbar{
+    width:8px;
+}
 
+.card::-webkit-scrollbar-track{
+    background:transparent;
+}
+
+.card::-webkit-scrollbar-thumb{
+    background:#ff6b9a;
+    border-radius:20px;
+}
+@media(max-width:768px){
+
+.card{
+
+padding:25px;
+
+max-height:92vh;
+
+}
+
+h1{
+
+font-size:48px;
+
+}
+
+h2{
+
+font-size:22px;
+
+}
+
+#line{
+
+font-size:17px;
+
+line-height:1.8;
+
+min-height:auto;
+
+}
+
+#final{
+
+font-size:22px;
+
+}
+
+button{
+
+width:100%;
+
+font-size:16px;
+
+padding:14px;
+
+}
+
+.signature{
+
+font-size:16px;
+
+}
+
+}
 </style>
 </head>
 
