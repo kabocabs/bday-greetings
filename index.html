@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday ❤️</title>
+<title>Happy Birthday, Isabel ❤️</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
 
@@ -26,8 +26,6 @@ body{
     font-family:Poppins,sans-serif;
 }
 
-/* Floating lights */
-
 .stars{
     position:absolute;
     width:100%;
@@ -44,24 +42,19 @@ body{
 }
 
 @keyframes twinkle{
-
 0%{
 opacity:.2;
 transform:scale(.5);
 }
-
 100%{
 opacity:1;
 transform:scale(2);
 }
-
 }
-
-/* Card */
 
 .card{
 
-width:700px;
+width:720px;
 max-width:90%;
 padding:60px;
 
@@ -107,7 +100,7 @@ font-size:70px;
 
 color:#ffd8e8;
 
-margin-bottom:15px;
+margin-bottom:10px;
 
 }
 
@@ -115,9 +108,9 @@ h2{
 
 font-weight:300;
 
-letter-spacing:4px;
+letter-spacing:3px;
 
-margin-bottom:35px;
+margin-bottom:30px;
 
 color:#ffe8ef;
 
@@ -129,13 +122,15 @@ font-size:20px;
 
 line-height:1.9;
 
-min-height:180px;
+min-height:260px;
+
+white-space:pre-line;
 
 }
 
 button{
 
-margin-top:35px;
+margin-top:30px;
 
 padding:14px 40px;
 
@@ -167,13 +162,15 @@ box-shadow:0 0 30px #ff5d95;
 
 margin-top:35px;
 
-font-size:28px;
+font-size:26px;
 
 font-family:"Great Vibes";
 
 color:#ffd5e5;
 
 display:none;
+
+line-height:1.8;
 
 animation:appear 2s;
 
@@ -192,8 +189,6 @@ transform:translateY(0);
 }
 
 }
-
-/* Floating Hearts */
 
 .heart{
 
@@ -221,6 +216,18 @@ transform:translateY(-120vh) scale(1.5);
 
 }
 
+.signature{
+
+margin-top:20px;
+
+font-size:18px;
+
+font-family:Poppins;
+
+color:#ffffffcc;
+
+}
+
 </style>
 </head>
 
@@ -234,7 +241,7 @@ transform:translateY(-120vh) scale(1.5);
 
 <h1>Happy Birthday</h1>
 
-<h2>My Dearest ❤️</h2>
+<h2>To Isabel ❤️</h2>
 
 <p id="line"></p>
 
@@ -244,15 +251,36 @@ Open My Heart
 
 <div id="final">
 
-May every sunrise remind you how deeply you are appreciated,
-how sincerely you are loved,
-and how grateful I am that you exist.
+This isn't a confession asking for an answer.
 
-<br><br>
+It's simply a sincere birthday wish from someone who genuinely admires you.
 
-Happy Birthday, my favorite person.
+Thank you for being someone who inspires me to become a better person every single day.
+
+Whether life brings us closer or our paths remain the same,
+I will always respect you and wish you nothing but happiness.
+
+If one day I am given the chance to know your heart,
+I hope it will be because I earned your trust through patience,
+kindness,
+and genuine intentions.
+
+Until then...
+
+I'll keep becoming the best version of myself.
+
+Happy Birthday, Isabel.
+
+May your heart always find peace,
+your dreams come true,
+and your beautiful smile never fade.
 
 ❤️
+
+<div class="signature">
+With sincere admiration,<br>
+<b>Arjay</b>
+</div>
 
 </div>
 
@@ -262,7 +290,7 @@ Happy Birthday, my favorite person.
 
 // Stars
 
-for(let i=0;i<150;i++){
+for(let i=0;i<180;i++){
 
 const s=document.createElement("div");
 
@@ -280,7 +308,7 @@ document.getElementById("stars").appendChild(s);
 
 // Hearts
 
-for(let i=0;i<25;i++){
+for(let i=0;i<30;i++){
 
 const h=document.createElement("div");
 
@@ -300,32 +328,52 @@ document.getElementById("hearts").appendChild(h);
 
 // Typing Message
 
-const message=
+const message =
 
-`On this beautiful day,
-I simply want to remind you how truly special you are.
+`Happy Birthday, Isabel.
 
-Your smile brightens ordinary moments.
-Your kindness leaves beautiful memories.
-Your presence makes life feel warmer.
+Today is all about celebrating the wonderful person you are.
 
-May this birthday bring you quiet happiness,
-beautiful dreams,
-and countless reasons to smile.
+I hope your day is filled with genuine laughter,
+beautiful memories,
+and countless little moments that make your heart smile.
 
-Today is all about celebrating you...`;
+You may not realize it,
+but your kindness,
+your smile,
+and the way you treat people have quietly inspired me.
 
-let i=0;
+I'm not writing this because I expect anything in return.
+
+I simply wanted to tell you that someone believes in you,
+supports you from afar,
+and sincerely wishes the very best for you.
+
+I know we are not together,
+and I completely respect that.
+
+What matters to me is that you enjoy this special day surrounded by happiness and love.
+
+As for me...
+
+I'll continue becoming a better person,
+not only because I admire you,
+but because meeting someone like you reminds me that becoming better is always worth it.
+
+Happy Birthday once again, Isabel.
+May God bless you always.`;
+
+let i = 0;
 
 function type(){
 
-if(i<message.length){
+if(i < message.length){
 
-document.getElementById("line").innerHTML+=message.charAt(i);
+document.getElementById("line").innerHTML += message.charAt(i);
 
 i++;
 
-setTimeout(type,45);
+setTimeout(type,35);
 
 }
 
